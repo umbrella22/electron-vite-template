@@ -3,12 +3,11 @@ packages:
   - packages/*
   - doc
 
-# pnpm 11 默认拦截依赖的 install 脚本，这里放行需要构建的包：
-# electron 下载运行时二进制，esbuild 安装平台二进制，
+# pnpm 默认拦截依赖的 install 脚本，这里放行需要构建的包：
+# esbuild 安装平台二进制，
 # @parcel/watcher 用于文件监听，electron-winstaller 为打包链依赖
 allowBuilds:
   '@parcel/watcher': true
-  electron: true
   electron-winstaller: true
   esbuild: true
 
@@ -16,3 +15,10 @@ minimumReleaseAgeExclude:
   - '@ikaros-cli/ikaros-bundler-vite@4.0.0'
   - '@ikaros-cli/ikaros-platform-desktop-client@4.0.0'
   - '@ikaros-cli/ikaros@4.0.0'
+  - '@intlify/core-base@11.7.3'
+  - '@intlify/devtools-types@11.7.3'
+  - '@intlify/message-compiler@11.7.3'
+  - '@intlify/shared@11.7.3'
+  - adm-zip@0.7.2
+  - detect-port@2.1.1
+  - vue-i18n@11.7.3

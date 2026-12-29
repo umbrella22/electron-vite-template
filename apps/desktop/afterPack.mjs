@@ -1,5 +1,5 @@
 // pack 后对不同位数的系统迁移不同的文件（rootLib → 应用 Resources）
-// electron-builder 26.17 校验钩子必须位于应用目录内，故此文件不能移到 tools/build
+// electron-builder 在应用目录内加载打包钩子
 // 注意：electron-builder 以动态导入执行钩子，CJS 依赖（fs-extra/electron-builder）必须用默认导入
 import fsExtra from 'fs-extra'
 import path from 'node:path'

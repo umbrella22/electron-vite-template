@@ -1,7 +1,7 @@
 # electron-vite-template
 
 ![GitHub Repo stars](https://img.shields.io/github/stars/umbrella22/electron-vite-template)
-![electron](https://img.shields.io/badge/electron-44.5.1-brightgreen.svg)
+![electron](https://img.shields.io/badge/electron-45.8.2-brightgreen.svg)
 ![vue](https://img.shields.io/badge/vue-3.5-brightgreen.svg)
 ![node](https://img.shields.io/badge/node-%3E%3D24-brightgreen.svg)
 ![pnpm](https://img.shields.io/badge/pnpm-workspace-orange.svg)

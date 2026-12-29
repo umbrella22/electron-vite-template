@@ -31,10 +31,10 @@ pnpm --filter desktop exec ikaros inspect -p desktopClient -m prod --redact
 
 - `files: ["dist/electron/**/*"]`——指定应用代码目录，运行时外部依赖仍须声明在应用的 `dependencies` 中。
 - `directories.output: "build"`——安装包输出到 `apps/desktop/build/`；
-- `afterPack` 钩子（`afterPack.mjs`）负责把 `rootLib/<平台>/<架构>` 的二进制资源拷入应用。注意 **electron-builder 26.17 校验钩子必须位于应用目录内**，因此该文件不能移动到 `tools/build`；
+- `afterPack` 钩子（`afterPack.mjs`）负责把 `rootLib/<平台>/<架构>` 的二进制资源拷入应用。该钩子保存在应用目录内，与 `build.json` 同级。
 - Windows 图标在 `apps/desktop/build/icons/`。
 
-各平台产物：Windows 生成 nsis 安装器，macOS 生成 dmg（本机装有签名证书时会自动签名），Linux 生成 AppImage/deb。
+各平台产物：Windows 生成 nsis 安装器，macOS 生成 dmg（本机装有签名证书时会自动签名），Linux 生成 AppImage 和 Snap 包。
 
 ## Web 版本
 

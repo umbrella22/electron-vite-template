@@ -11,7 +11,7 @@
 
 ## 关键实现细节
 
-- **依赖安装**：`pnpm install --frozen-lockfile`。electron 二进制下载依赖 `pnpm-workspace.yaml` 的 `allowBuilds` 白名单，该文件随仓库分发，CI 无需额外配置；
+- **依赖安装**：`pnpm install --frozen-lockfile`。Electron 版本在根目录和应用目录的 `package.json` 中保持一致，electron-builder 按目标平台准备运行时。
 - **产物路径**：monorepo 化后所有构建产物在 `apps/desktop/dist` 与 `apps/desktop/build`，工作流中的路径引用都已对齐；
 - **发布产物匹配**：`release.yml` 的 `files` 通配基于 `apps/desktop/build/`，改动输出目录时记得同步。
 

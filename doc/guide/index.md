@@ -6,7 +6,7 @@ electron-vite-template 是一个以 **pnpm monorepo** 组织的 Electron 桌面�
 阅读本文档默认您拥有 Vue 与 Node 基础知识。运行本项目需要：
 
 - **Node.js ≥ 24**（构建脚本使用 Node 原生 TypeScript 运行）
-- **pnpm 11**（推荐直接使用 `corepack enable` 按 `packageManager` 字段对齐版本）
+- **pnpm 12**（推荐直接使用 `corepack enable` 按 `packageManager` 字段对齐版本）
 :::
 
 ## 它解决什么问题

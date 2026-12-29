@@ -14,7 +14,7 @@ pnpm install
 ```
 
 ::: tip 首次安装
-`pnpm-workspace.yaml` 中的 `allowBuilds` 已放行 electron / esbuild 等需要安装脚本的依赖，electron 运行时二进制会在 `pnpm install` 阶段自动下载。如遇网络问题，可在用户级 `.npmrc` 配置 `ELECTRON_MIRROR` 镜像。
+Electron 45 会在首次运行时下载当前平台的二进制文件。需要提前下载时，在仓库根目录执行 `pnpm exec install-electron`。
 :::
 
 ## 开发
