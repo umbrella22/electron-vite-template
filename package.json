@@ -29,7 +29,7 @@
     "adm-zip": "^0.7.2",
     "chalk": "^6.0.1",
     "del": "^9.0.1",
-    "electron": "45.8.2",
+    "electron": "44.13.3",
     "electron-builder": "^26.18.0",
     "fs-extra": "^11.4.1",
     "oxfmt": "^0.85.0",

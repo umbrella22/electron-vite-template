@@ -4,7 +4,7 @@
 
 | 工作流 | 触发 | Runner | 做什么 |
 | --- | --- | --- | --- |
-| `Build.yml`（Build TEST） | push / PR → main | windows-latest | 完整构建 + 打包，作为合入前的冒烟验证 |
+| `Build.yml`（Build TEST） | push / PR → main | windows-latest | 完整构建、打包并验证主进程字节码兼容性 |
 | `Test.yml` | push → main | windows / macOS / Ubuntu 三平台矩阵 | 三平台构建可用性验证 |
 | `release.yml` | push tag `v*` | 三平台矩阵 | 完整构建 + 打安装包，把 `apps/desktop/build/` 下的 `.exe` / `.dmg` / `.AppImage` / `.deb` 附到 GitHub Release |
 | `docs.yml` | main 上的文档或对应工作流变更、手动触发 | ubuntu-latest | 构建 VitePress 文档并发布到 gh-pages |

@@ -19,3 +19,6 @@ jobs:
           cache: 'pnpm'
       - run: pnpm install --frozen-lockfile
       - run: pnpm run build
+      - name: Check Electron bytecode compatibility
+        working-directory: apps/desktop
+        run: node ../../tools/bytecode/compile.mjs

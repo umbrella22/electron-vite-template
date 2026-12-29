@@ -14,7 +14,7 @@ pnpm install
 ```
 
 ::: tip 首次安装
-Electron 45 会在首次运行时下载当前平台的二进制文件。需要提前下载时，在仓库根目录执行 `pnpm exec install-electron`。
+Electron 会在首次运行时下载当前平台的二进制文件。需要提前下载时，在仓库根目录执行 `pnpm exec install-electron`。
 :::
 
 ## 开发

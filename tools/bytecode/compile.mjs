@@ -58,8 +58,20 @@ v8.setFlagsFromString('--no-flush-bytecode')
 const source = readFileSync(mainJsPath, 'utf8')
 // 必须以 CJS 包装器包裹后再编译：loader 的 runInThisContext 会拿到包装函数
 // 并传入 (exports, require, module, __filename, __dirname) 执行
-const script = new vm.Script(Module.wrap(source))
+const wrapped = Module.wrap(source)
+const script = new vm.Script(wrapped)
 const bytecode = Buffer.from(script.createCachedData())
+
+// 先验证 loader 使用的长度字段和占位源码，失败时保留原始 main.cjs。
+const compatible =
+  bytecode.readUInt32LE(8) === wrapped.length &&
+  !new vm.Script(' '.repeat(wrapped.length), { cachedData: bytecode }).cachedDataRejected
+
+if (!compatible) {
+  throw new Error(
+    `Electron ${process.versions.electron} 的 V8 缓存与字节码加载器不兼容，请使用模板锁定的 Electron 版本。`,
+  )
+}
 
 // XOR 混淆：防 strings 提取，不防人
 for (let i = 0; i < bytecode.length; i++) {

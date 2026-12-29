@@ -13,6 +13,8 @@
 
 ## 使用
 
+当前模板将 Electron 固定为 `44.13.3`。在 `45.8.2` 上，现有加载器无法还原主进程入口。升级 Electron 时，请同时更新根目录和 `apps/desktop` 的版本，重新执行字节码构建并启动打包后的应用验证。
+
 ```bash
 # 在仓库根目录构建桌面应用并将 main.cjs 编译为字节码
 pnpm --filter desktop run build:bytecode
