@@ -4,8 +4,7 @@ export default {
     hotPublishConfigName: 'update-config',
   },
   dev: {
-    removeElectronJunk: true,
-    chineseLog: false,
+    controlledRestart: false,
     port: 9080,
   },
   DllFolder: '',

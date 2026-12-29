@@ -51,6 +51,8 @@ $ pnpm run build
 $ pnpm run build:dir
 ```
 
+在 `apps/desktop/ikaros.config.mjs` 中配置构建，在 `apps/desktop/build.json` 中配置安装包。运行 `pnpm --filter desktop exec ikaros inspect --platform desktopClient --redact` 查看各构建目标和诊断摘要。
+
 ## 功能列表
 
 - [x] 域分组类型化 IPC（`app:openWin`、`browser:selectTab`……编译期保证通道与载荷）
@@ -58,7 +60,7 @@ $ pnpm run build:dir
 - [x] electron-updater 整包更新
 - [x] 增量热更新（渲染层 + 主进程内容）
 - [x] 可选主进程字节码保护（按需启用，零额外工具链）
-- [x] vp run 缓存构建流水线、三平台 CI
+- [x] [Ikaros 4](https://github.com/umbrella22/ikaros) 统一构建，渲染进程用 Vite，主进程和 preload 用 Rspack，支持三平台 CI
 - [x] i18n
 
 ## 内置

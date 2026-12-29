@@ -1,5 +1,5 @@
 <template>
-  <title-bar />
+  <title-bar v-if="!isWeb" />
   <div class="main">
     <router-view v-slot="{ Component }">
       <component :is="Component" />
@@ -11,8 +11,9 @@
 import TitleBar from '@renderer/components/title-bar/title-bar.vue'
 import { ipc } from '@renderer/utils/ipcRenderer'
 import { onMounted } from 'vue'
+const isWeb = __ISWEB__
 onMounted(() => {
-  ipc.app.winReady()
+  if (!isWeb) ipc.app.winReady()
 })
 </script>
 

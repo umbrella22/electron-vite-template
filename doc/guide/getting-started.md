@@ -23,7 +23,7 @@ pnpm install
 pnpm dev
 ```
 
-该命令会依次完成：启动渲染层 vite dev server → rolldown watch 模式编译 main 与 preload → 拉起 Electron。修改渲染层代码即时热更新；修改主进程代码会自动重启应用；修改 preload 会触发重新编译。
+Ikaros 会启动 Vite 开发服务器，用 Rspack 监听主进程和 preload 的改动，并在首次编译成功后启动 Electron。修改渲染层代码可即时热更新。主进程调试器默认监听 `127.0.0.1:5858`。
 
 ## 常用命令速查
 
@@ -31,7 +31,9 @@ pnpm dev
 
 | 命令 | 说明 |
 | --- | --- |
-| `pnpm dev` | 启动开发环境 |
+| `pnpm dev` | 启动 Electron 开发环境 |
+| `pnpm dev:web` | 单独启动 Web 渲染层 |
+| `pnpm run build:desktop` | 编译桌面应用，跳过安装包制作 |
 | `pnpm run build` | 构建 + 打出当前平台的完整安装包 |
 | `pnpm run build:dir` | 构建 + 仅产出免安装目录（不生成安装器，验证打包首选） |
 | `pnpm run build:win64` / `build:mac` | 构建并打出指定平台安装包 |
@@ -42,12 +44,14 @@ pnpm dev
 
 ## 环境变量
 
-`apps/desktop/env/` 下按环境存放 dotenv 文件，约定 `.环境名.env`：
+`apps/desktop/env/` 下按环境存放 dotenv 文件，约定 `.env.环境名`：
 
 ```bash
 pnpm dev            # 未携带环境时使用 env/.env
-pnpm dev -m sit     # 开发脚本支持 -m 时使用 env/.sit.env
+pnpm dev -m sit     # 使用 env/.env.sit
 ```
+
+从旧版迁移时，将 `env/.sit.env` 和 `env/.prod.env` 分别改名为 `env/.env.sit` 和 `env/.env.prod`。原先的 `pnpm dev --target web` 改用 `pnpm dev:web`。需要手动重启主进程时，开启下表中的 `dev.controlledRestart`。
 
 构建侧的配置读取自 `apps/desktop/config/index.ts`：
 
@@ -55,8 +59,7 @@ pnpm dev -m sit     # 开发脚本支持 -m 时使用 env/.sit.env
 | --- | --- | --- |
 | `build.hotPublishUrl` | `''` | 热更新资源托管的完整 URL（见[热更新](/guide/hot-update)） |
 | `build.hotPublishConfigName` | `'update-config'` | 热更新配置文件名 |
-| `dev.removeElectronJunk` | `true` | 过滤 Electron 原生日志噪音 |
-| `dev.chineseLog` | `false` | 控制台部分输出中文化 |
+| `dev.controlledRestart` | `false` | 开启后按 `r` 和回车手动重启主进程 |
 | `dev.port` | `9080` | 开发服务器端口（被占用时自动顺延） |
 | `IsUseSysTitle` | `false` | 是否使用系统标题栏（影响自定义标题栏） |
 | `HotUpdateFolder` | `'update'` | 增量更新解包目录名 |

@@ -71,7 +71,7 @@ function getUrl(
   search: string = '',
 ): string {
   const url = isDev
-    ? new URL(`http://localhost:${process.env.PORT}`)
+    ? new URL(`http://localhost:${process.env.RENDERER_PORT}`)
     : new URL('file://')
   url.pathname = isDev ? devPath : proPath
   url.hash = hash
@@ -100,7 +100,7 @@ export const browserDemoURL = getUrl(
   join(__dirname, '..', 'renderer', 'index.html'),
   '#/Browser',
 )
-// preload 产物与 main 产物同目录输出（见 .electron-vite/rolldown.config.ts 的 output 配置）
+// preload 产物与 main 产物同目录输出（见 ikaros.config.mjs 的 electron.preload.output）
 export const preloadPath = join(__dirname, 'preload.cjs')
 export const trayURL = getUrl('/tray.html', `${staticPath.__static}/tray.html`)
 export const trayIconPath = isDev

@@ -68,7 +68,6 @@ const start = async () => {
       console.log(chalk.green.bold(`Check the resource files \n`))
       const packResourcesPath = join('apps', 'desktop', 'build', 'resources', 'dist')
       const packPackagePath = join('apps', 'desktop', 'build', 'resources')
-      const resourcesPath = join('apps', 'desktop', 'dist')
       const appPath = join('apps', 'desktop', 'build', 'resources')
       const name = 'app.zip'
       const outputPath = join('apps', 'desktop', 'build', 'update')
@@ -76,7 +75,7 @@ const start = async () => {
 
       await ensureDir(packResourcesPath)
       await emptyDir(packResourcesPath)
-      await copy(resourcesPath, packResourcesPath)
+      await copy(buildPath, join(packResourcesPath, 'electron'))
       okayLog(chalk.cyan.bold(`File copy complete \n`))
       await outputJSON(join(packPackagePath, 'package.json'), {
         name: packageFile.name,

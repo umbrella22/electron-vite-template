@@ -17,8 +17,9 @@
 │     │     ├── store/ router/  #    Pinia / vue-router
 │     │     └── utils/          #    类型化 invoke/listen 封装等
 │     ├── config/               # 构建期与应用运行期配置
-│     ├── env/                  # dotenv 环境文件（.env / .prod.env / .sit.env）
+│     ├── env/                  # dotenv 环境文件（.env / .env.prod / .env.sit）
 │     ├── customTypes/          # 全局类型声明（Window 等）
+│     ├── ikaros.config.mjs     # Ikaros 桌面与 Web 构建配置
 │     ├── build.json            # electron-builder 配置
 │     ├── afterPack.mjs         # 打包后钩子（rootLib 拷贝）
 │     ├── rootLib/              # 按平台分发的二进制资源（如 win 更新器）
@@ -26,21 +27,17 @@
 ├── packages/
 │  └── ipc-contract/            # IPC 通道合同（纯类型包，三端共享，无构建产物）
 ├── tools/
-│  ├── build/                   # 构建工具链（非依赖包，由根脚本经 node 执行）
-│  │  ├── configs/              #    rolldown / vite / externals 配置
-│  │  ├── tasks/                #    build-electron / build-renderer / clean / hot-update
-│  │  ├── shared/               #    env 读取、控制台格式化
-│  │  └── dev-runner.ts         #    开发编排（server + watch + electron 拉起）
+│  ├── build/                   # 构建清理和热更新打包工具
 │  └── bytecode/                # 可选的主进程字节码保护（默认不参与构建）
 ├── doc/                        # 本文档站（VitePress）
 ├── pnpm-workspace.yaml         # workspace 声明 + 依赖构建白名单
-└── package.json                # 根：脚本编排（vp run）+ 共享 devDependencies
+└── package.json                # 根：桌面、Web 和打包命令 + 共享 devDependencies
 ```
 
 ## 划分原则
 
 - **`apps/*` 是可部署单元**：有入口、会被打包成 `.app`/`.exe`；`packages/*` 是被依赖的库：无入口、随用随引。目录名即角色说明。
-- **`tools/*` 是仓库私有的构建工具**，不是 npm 包——它们由根 `package.json` 的脚本以 `node` 直接执行，依赖（rolldown、vite-plus 等）声明在根 `devDependencies`。
+- **`tools/*`** 存放仓库专用的辅助脚本。Ikaros 和 Vite 的依赖由 `apps/desktop` 声明。
 - **pnpm 严格解析**：每个包只能 import 自己声明过的依赖。这是刻意的安全哨兵——渲染层误引 Node/electron 模块会直接构建报错，而不是在运行时悄悄失效。
 
 ## 产物去向

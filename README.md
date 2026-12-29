@@ -41,6 +41,8 @@ $ pnpm run build
 $ pnpm run build:dir
 ```
 
+Configure the build in `apps/desktop/ikaros.config.mjs` and installer settings in `apps/desktop/build.json`. Run `pnpm --filter desktop exec ikaros inspect --platform desktopClient --redact` to review build targets and diagnostics.
+
 ## Feature list
 
 - [x] Typed domain-grouped IPC (`app:openWin`, `browser:selectTab`, ...) with compile-time safety
@@ -48,7 +50,7 @@ $ pnpm run build:dir
 - [x] Auto update (electron-updater)
 - [x] Incremental hot update (renderer + main process content)
 - [x] Optional main-process bytecode protection (opt-in, zero toolchain)
-- [x] vp run cached build pipeline & 3-platform CI workflows
+- [x] [Ikaros 4](https://github.com/umbrella22/ikaros) with Vite for the renderer and Rspack for main and preload, tested on Windows, macOS and Linux
 - [x] i18n
 
 ## Built-in

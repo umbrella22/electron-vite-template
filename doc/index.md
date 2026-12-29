@@ -29,8 +29,8 @@ features:
     title: pnpm monorepo
     details: apps/desktop 应用本体 + packages/ipc-contract 共享合同 + tools 构建工具链，边界清晰、依赖严格
   - icon: ⚡️
-    title: vp run 缓存构建
-    details: vite-plus 流水线接管构建任务，按文件粒度缓存与失效，源码未变时构建直接命中缓存
+    title: Ikaros 4 构建
+    details: Vite 提供渲染层热更新，Rspack 编译主进程和 preload。运行 ikaros inspect 可查看三个目标的构建计划和诊断信息。
   - icon: 🔒
     title: 可选字节码保护
     details: 主进程可编译为 V8 字节码（QQ 同源方案），两文件实现、零额外工具链，默认构建完全不受影响

@@ -7,7 +7,7 @@
 | `Build.yml`（Build TEST） | push / PR → main | windows-latest | 完整构建 + 打包，作为合入前的冒烟验证 |
 | `Test.yml` | push → main | windows / macOS / Ubuntu 三平台矩阵 | 三平台构建可用性验证 |
 | `release.yml` | push tag `v*` | 三平台矩阵 | 完整构建 + 打安装包，把 `apps/desktop/build/` 下的 `.exe` / `.dmg` / `.AppImage` / `.deb` 附到 GitHub Release |
-| `Build Update.yml`（已退役） | release 发布 | windows-latest | 原用于把热更资源部署到 gh-pages；gh-pages 已转作文档站，该工作流已删除 |
+| `docs.yml` | main 上的文档或对应工作流变更、手动触发 | ubuntu-latest | 构建 VitePress 文档并发布到 gh-pages |
 
 ## 关键实现细节
 
@@ -21,8 +21,8 @@ CI 做的事都可以在本地复现：
 
 ```bash
 pnpm install --frozen-lockfile   # 等价 CI 安装
-pnpm run build                   # 等价 Build.yml / release.yml 的构建阶段
-pnpm run build:dir               # 等价 Build Updater 的目录打包
+pnpm run build                   # 通过 Ikaros 编译，再用 electron-builder 打包
+pnpm run build:dir               # 只生成免安装目录
 pnpm run pack:resources          # 热更资源打包
 ```
 

@@ -1,12 +1,12 @@
 # 项目介绍
 
-electron-vite-template 是一个以 **pnpm monorepo** 组织的 Electron 桌面应用模板。技术栈：Electron + Vue 3 + Vite(rolldown 内核) + TypeScript 7，构建工具链基于 vite-plus（`vp`）。
+electron-vite-template 是一个以 **pnpm monorepo** 组织的 Electron 桌面应用模板。[Ikaros 4](https://github.com/umbrella22/ikaros) 使用 Vite 构建 Vue 3 渲染进程，使用 Rspack 构建主进程和 preload。
 
 ::: warning 前置要求
 阅读本文档默认您拥有 Vue 与 Node 基础知识。运行本项目需要：
 
 - **Node.js ≥ 24**（构建脚本使用 Node 原生 TypeScript 运行）
-- **pnpm ≥ 10**（推荐直接使用 `corepack enable` 按 `packageManager` 字段对齐版本）
+- **pnpm 11**（推荐直接使用 `corepack enable` 按 `packageManager` 字段对齐版本）
 :::
 
 ## 它解决什么问题
@@ -25,7 +25,7 @@ Electron 模板市面不少，但大多数只提供"能跑"的起点。本模板
 - 文件下载（含进度/完成/失败事件推送）
 - 自定义标题栏（Windows 可关闭系统头部）
 - 系统对话框、electron-store 持久化、托盘、多窗口（含浏览器/打印演示页）
-- vp run 缓存构建流水线、三平台 CI 工作流
+- Ikaros 构建诊断、三平台 CI 工作流
 
 ## 分支说明
 

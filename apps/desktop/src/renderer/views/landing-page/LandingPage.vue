@@ -10,7 +10,7 @@
       </div>
 
       <div class="right-side">
-        <div class="doc">
+        <div v-if="!isWeb" class="doc">
           <div class="title alt">
             {{ t('buttonTips') }}
           </div>
@@ -21,7 +21,7 @@
             {{ t('buttons.checkUpdate') }}
           </el-button>
         </div>
-        <div class="doc">
+        <div v-if="!isWeb" class="doc">
           <el-button type="primary" round @click="CheckUpdate('two')">
             {{ t('buttons.checkUpdate2') }}
           </el-button>
@@ -51,7 +51,7 @@
             {{ t('buttons.openPreloadWindow') }}
           </el-button>
         </div>
-        <div class="doc">
+        <div v-if="!isWeb" class="doc">
           <el-button type="primary" round @click="openNewWin">
             {{ t('buttons.openNewWindow') }}
           </el-button>
@@ -102,6 +102,11 @@
               <el-text type="primary">{{ storeShowValue }}</el-text>
             </el-form-item>
           </el-card>
+        </div>
+        <div v-else class="doc">
+          <el-button type="primary" round @click="changeLanguage">
+            {{ t('buttons.changeLanguage') }}
+          </el-button>
         </div>
         <div class="doc">
           <el-pagination
@@ -158,14 +163,13 @@ const { t } = useI18n()
 console.log(`storeTemplate`, storeTemplate.getTest)
 console.log(`storeTemplate`, storeTemplate.getTest1)
 console.log(`storeTemplate`, storeTemplate.$state.testData)
-console.log(__CONFIG__)
 
 setTimeout(() => {
   storeTemplate.TEST_ACTION('654321')
   console.log(`storeTemplate`, storeTemplate.getTest1)
 }, 1000)
 
-const { shell } = window.ipcBridge
+const isWeb = __ISWEB__
 
 let percentage = ref(0)
 let colors: Ref<ColorInfo[]> | Ref<string> = ref([
@@ -185,9 +189,11 @@ let updateStatus = ref('')
 let elPageSize = ref(100)
 let elCPage = ref(1)
 
-ipc.app.getStaticPath().then((res) => {
-  console.log('staticPath', res)
-})
+if (!isWeb) {
+  ipc.app.getStaticPath().then((res) => {
+    console.log('staticPath', res)
+  })
+}
 
 function changeLanguage() {
   setLanguage(i18n.global.locale.value === 'zh-cn' ? 'en' : 'zh-cn')
@@ -295,7 +301,7 @@ function handleClose() {
 }
 
 const showInMyComputer = ref(0) // 0-不显示 1-开启 -1-关闭
-if (window.ipcBridge.processInfo.platform === 'win32') {
+if (!isWeb && window.ipcBridge.processInfo.platform === 'win32') {
   ipc.app.checkShowOnMyComputer().then((bool) => {
     showInMyComputer.value = bool ? 1 : -1
   })
@@ -339,7 +345,7 @@ onIpcEvent(ipcEvents.download.done, (payload) => {
   ElMessageBox.alert('更新下载完成！', '提示', {
     confirmButtonText: '确定',
     callback: (action) => {
-      shell.openPath(filePath.value)
+      window.ipcBridge.shell.openPath(filePath.value)
     },
   })
 })

@@ -15,7 +15,7 @@ import { computed, ref, version as vueVersion } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 
-const { systemInfo } = window.ipcBridge
+const systemInfo = window.ipcBridge?.systemInfo
 const { path, name } = useRoute()
 const { t } = useI18n()
 
@@ -33,15 +33,15 @@ let tips = ref(
     },
     {
       name: t('about.electronVersion'),
-      value: systemInfo.electronVersion || '浏览器环境',
+      value: systemInfo?.electronVersion || '浏览器环境',
     },
     {
       name: t('about.nodeVersion'),
-      value: systemInfo.nodeVersion || '浏览器环境',
+      value: systemInfo?.nodeVersion || '浏览器环境',
     },
-    { name: t('about.systemPlatform'), value: systemInfo.platform },
-    { name: t('about.systemVersion'), value: systemInfo.systemVersion },
-    { name: t('about.systemArch'), value: systemInfo.arch + '位' },
+    { name: t('about.systemPlatform'), value: systemInfo?.platform ?? navigator.platform },
+    { name: t('about.systemVersion'), value: systemInfo?.systemVersion ?? '—' },
+    { name: t('about.systemArch'), value: systemInfo ? systemInfo.arch + '位' : '—' },
   ]),
 )
 </script>

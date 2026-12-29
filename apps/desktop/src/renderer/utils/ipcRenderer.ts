@@ -115,6 +115,7 @@ export function onIpcEvent<F extends (...args: never[]) => unknown>(
   register: (callback: F) => () => void,
   callback: F,
 ): void {
+  if (__ISWEB__) return
   const dispose = register(callback)
   onUnmounted(dispose)
 }

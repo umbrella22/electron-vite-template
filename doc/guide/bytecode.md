@@ -14,15 +14,11 @@
 ## 使用
 
 ```bash
-# 1. 正常构建（产出 dist/electron/main/main.cjs）
-pnpm run build
+# 在仓库根目录构建桌面应用并将 main.cjs 编译为字节码
+pnpm --filter desktop run build:bytecode
 
-# 2. 字节码化：main.cjs 被替换为 loader 壳，并生成 main.bin
-cd apps/desktop
-pnpm run build:bytecode
-
-# 3. 照常打包
-npx electron-builder -c build.json --dir
+# 直接打包现有产物，避免再次构建覆盖字节码入口
+pnpm --filter desktop exec electron-builder -c build.json --dir
 ```
 
 完成后 `apps/desktop/dist/electron/main/` 中是 `main.bin`（字节码）+ `main.cjs`（约 1KB 的 loader 壳）。
@@ -38,7 +34,7 @@ V8 的 cachedData 与编译它的 V8 版本及 flags 锁定，因此编译必须
 
 ## 约束
 
-1. **主进程必须保持单文件 CJS bundle**——`vm.Script` 的 cachedData 按整个脚本产出，loader 以 CommonJS 包装器执行。当前 rolldown 配置天然满足，但不要给主进程开代码分割或转 ESM；
+1. **主进程必须保持单文件 CJS bundle**——`vm.Script` 的 cachedData 按整个脚本产出，loader 以 CommonJS 包装器执行。Ikaros 的主进程入口为 `main.cjs`，请保持单文件输出和 CommonJS 格式。
 2. **V8 版本锁死**——`main.bin` 只能被同一 V8 加载。升级 Electron 后必须重新执行 `build:bytecode`；
 3. **热更新**——热更包若含 `main.bin`，热更 CI 的 Electron 版本必须与用户已装的壳一致（架构上热更从不携带 Electron 本体，天然满足）；
 4. **调试**——字节码模式下主进程报错栈指向 loader 壳。排查问题时先用未启用字节码的构建复现。

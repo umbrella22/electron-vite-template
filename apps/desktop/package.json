@@ -8,10 +8,11 @@
   "description": "electron-vite-template desktop app",
   "license": "MIT",
   "scripts": {
-    "build": "pnpm clean && pnpm build:electron && pnpm build:renderer",
+    "dev": "ikaros server --platform desktopClient",
+    "dev:web": "ikaros server --platform web",
+    "build": "ikaros build --platform desktopClient -m prod",
+    "build:web": "ikaros build --platform web -m prod",
     "clean": "node ../../tools/build/tasks/clean.ts",
-    "build:electron": "node ../../tools/build/tasks/build-electron.ts -m prod",
-    "build:renderer": "node ../../tools/build/tasks/build-renderer.ts",
     "build:bytecode": "pnpm build && node ../../tools/bytecode/compile.mjs"
   },
   "dependencies": {
@@ -34,6 +35,14 @@
     "vue-router": "^5.3.1"
   },
   "devDependencies": {
-    "electron": "44.5.1"
+    "@ikaros-cli/ikaros": "^4.0.0",
+    "@ikaros-cli/ikaros-bundler-vite": "^4.0.0",
+    "@ikaros-cli/ikaros-platform-desktop-client": "^4.0.0",
+    "@vitejs/plugin-vue": "^6.0.9",
+    "@vitejs/plugin-vue-jsx": "^5.1.6",
+    "detect-port": "^2.1.0",
+    "electron": "44.5.1",
+    "sass": "^1.105.1",
+    "vite": "^8.4.6"
   }
 }

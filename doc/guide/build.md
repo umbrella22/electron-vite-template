@@ -1,27 +1,35 @@
 # 构建与打包
 
-## 构建流水线
+## 桌面构建
 
-所有构建经 `vp run`（vite-plus 任务流水线）编排，以 `apps/desktop` 的 `build` 脚本为入口：
+在仓库根目录运行下列命令。只检查编译结果时使用 `build:desktop`，需要检查安装包内容时使用 `build:dir`。
 
 ```bash
-pnpm run build          # 构建 + 打出完整安装包（当前平台）
-pnpm run build:dir      # 构建 + 仅产出免安装目录（验证打包首选，速度快）
+pnpm run build:desktop  # 仅编译主进程、preload 和渲染进程
+pnpm run build:dir      # 编译并生成免安装目录
+pnpm run build          # 编译并生成当前平台的安装包
 ```
 
-内部拆解为三个任务，由 vp 负责顺序与缓存：
+`apps/desktop/ikaros.config.mjs` 是构建入口。Ikaros 的 `desktopClient` 平台将三个目标输出到 `apps/desktop/dist/electron/`。
 
-1. `clean` —— 清理旧产物（`apps/desktop/dist`、`apps/desktop/build` 中非图标内容）；
-2. `build:electron` —— rolldown 并行编译 main 与 preload（单文件 CJS bundle，输出到 `apps/desktop/dist/electron/main/`）；
-3. `build:renderer` —— vite-plus 构建渲染层。
+| 目标 | 构建工具 | 产物 |
+| --- | --- | --- |
+| 主进程 | Rspack | `main/main.cjs` |
+| preload | Rspack | `main/preload.cjs` |
+| 渲染进程 | Vite、Vue 和 Vue JSX 插件 | `renderer/index.html` 和静态资源 |
 
-**缓存**：源码未变化的任务在下次构建时直接命中缓存跳过（缓存按文件哈希失效，改哪个文件只重跑受影响的任务；删除 `dist` 后命中缓存也能完整还原产物）。脚手架默认已开启 `--cache`。
+运行以下命令查看开发与生产模式的构建计划和诊断摘要。去掉 `--redact` 会生成完整报告，分享前请检查环境变量。
+
+```bash
+pnpm --filter desktop exec ikaros inspect -p desktopClient --command server --redact
+pnpm --filter desktop exec ikaros inspect -p desktopClient -m prod --redact
+```
 
 ## electron-builder 配置
 
-打包配置在 `apps/desktop/build.json`（不再内联于 package.json）：
+打包配置在 `apps/desktop/build.json`。
 
-- `files: ["dist/electron/**/*"]`——只打包构建产物，不携带 node_modules；
+- `files: ["dist/electron/**/*"]`——指定应用代码目录，运行时外部依赖仍须声明在应用的 `dependencies` 中。
 - `directories.output: "build"`——安装包输出到 `apps/desktop/build/`；
 - `afterPack` 钩子（`afterPack.mjs`）负责把 `rootLib/<平台>/<架构>` 的二进制资源拷入应用。注意 **electron-builder 26.17 校验钩子必须位于应用目录内**，因此该文件不能移动到 `tools/build`；
 - Windows 图标在 `apps/desktop/build/icons/`。
@@ -38,11 +46,11 @@ pnpm run build:web
 
 ## 环境文件
 
-`apps/desktop/env/` 下按 `.环境名.env` 约定存放 dotenv 文件，`-m` 参数选择环境（未传时用 `.env`）。env 中定义的变量会注入构建配置（`getConfig`），渲染层通过编译期宏 `__CONFIG__` 访问。
+`apps/desktop/env/` 下按 `.env.环境名` 约定存放 dotenv 文件，`-m` 参数选择环境（未传时用 `.env`）。桌面和 Web 构建默认使用 `prod`。渲染层通过编译期宏 `__CONFIG__` 读取公开配置，请勿在其中放入密钥。
 
 ## 主进程产物形态
 
-主进程始终输出为**单文件 CJS bundle**（`main.cjs`，electron/semver 为 external，其余依赖全部内联）。这是刻意的：单文件加载最快，也是[字节码保护](/guide/bytecode)的先决条件。启用字节码后该文件会被替换为 loader 壳 + `main.bin`，构建链路的其余部分完全不变。
+主进程使用单文件 CommonJS 入口 `main.cjs`，Node.js 内置模块、Electron 和 `semver` 保持外部引用。启用[字节码保护](/guide/bytecode)后，`main.cjs` 负责加载同目录下的 `main.bin`。
 
 ## 常见问题
 
